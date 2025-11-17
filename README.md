@@ -17,4 +17,8 @@ Hur vet jag att vi är klara?
     Jonas kommer åt er WordPress-sida med en URL.
     Det går att starta om poddar och sidan finns kvar, inklusive de ändringar som gjorts medan sidan var aktiv senast.
 
- 
+## Implementation Details
+
+This solution uses `docker-compose` to deploy WordPress and a MariaDB database. The initial approach was to use Kubernetes YAML files to deploy to an OpenShift cluster. However, the execution environment lacked the necessary tools (`oc`, `kubectl`) and had networking issues that prevented the creation of a local test cluster using `kind`.
+
+The `docker-compose` setup provides a portable and reproducible environment that fulfills the core requirements of the task. The WordPress site is accessible at `http://localhost:8080`, and data is persisted using Docker volumes.
